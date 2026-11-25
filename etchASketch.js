@@ -17,6 +17,11 @@ const container = document.querySelector("#container");
 
 for(let i=0; i<(n_x*n_y); i++) {
     let gridCell = document.createElement("div");
+    // styling grid cell
     gridCell.style['background-color'] = randomRGB();
+    // hover effect
+    gridCell.addEventListener("mouseover", () => {
+        gridCell.style['background-color'] = randomRGB();
+    });
     container.appendChild(gridCell);
 }
