@@ -8,20 +8,35 @@ function randomRGB(){
     `rgb(${Math.floor(r)},${Math.floor(g)},${Math.floor(b)})`
 }
 
-// Filling the canvas with grid of divs
-
-let n_x = 16;
-let n_y = 16;
-
 const container = document.querySelector("#container");
 
-for(let i=0; i<(n_x*n_y); i++) {
-    let gridCell = document.createElement("div");
-    // styling grid cell
-    gridCell.style['background-color'] = randomRGB();
-    // hover effect
-    gridCell.addEventListener("mouseover", () => {
+function drawGrid(n=16, width=800){
+    container.replaceChildren();
+    container.style['width'] = `${width}px`;
+    for(let i=0; i<(n*n); i++) {
+        let gridCell = document.createElement("div");
+        // styling grid cell
         gridCell.style['background-color'] = randomRGB();
-    });
-    container.appendChild(gridCell);
+        gridCell.style['width'] = `${Math.floor(width/n)}px`;
+        gridCell.style['height'] = `${Math.floor(width/n)}px`;
+        // hover effect
+        gridCell.addEventListener("mouseover", () => {
+            gridCell.style['background-color'] = randomRGB();
+        });
+        container.appendChild(gridCell);
+    }
 }
+
+function promptGridSize(){
+    let n = prompt("Enter a grid size, e.g. 5");
+    return n;
+}
+
+// Button functionality
+
+const button = document.querySelector("#prompt-button");
+button.addEventListener("click", ()=>drawGrid(promptGridSize()));
+
+// Initialization
+
+drawGrid();
