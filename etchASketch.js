@@ -4,11 +4,10 @@ function getRandomInt(max) {
 
 function randomRGB(){
     return `rgb(${getRandomInt(256)},${getRandomInt(256)},${getRandomInt(256)})`;
-
-    `rgb(${Math.floor(r)},${Math.floor(g)},${Math.floor(b)})`
 }
 
 const container = document.querySelector("#container");
+container.style['background-color'] = 'black';
 
 function drawGrid(n=16, width=800){
     container.replaceChildren();
@@ -16,12 +15,18 @@ function drawGrid(n=16, width=800){
     for(let i=0; i<(n*n); i++) {
         let gridCell = document.createElement("div");
         // styling grid cell
-        gridCell.style['background-color'] = randomRGB();
+        //gridCell.style['background-color'] = randomRGB();
+        gridCell.style['background-color'] = 'white';
         gridCell.style['width'] = `${Math.floor(width/n)}px`;
         gridCell.style['height'] = `${Math.floor(width/n)}px`;
+        gridCell.style['opacity'] = 1;
         // hover effect
         gridCell.addEventListener("mouseover", () => {
-            gridCell.style['background-color'] = randomRGB();
+            //gridCell.style['background-color'] = randomRGB();
+            if(gridCell.style['opacity']>=0){
+                gridCell.style['opacity'] = gridCell.style['opacity'] - 0.1;
+                console.log(gridCell.style['opacity']);
+            }
         });
         container.appendChild(gridCell);
     }
