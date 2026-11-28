@@ -16,11 +16,21 @@
         #prompt-button {
             width: 100px;
         }
+        #mode-radio {
+            width: 200px;
+        }
     </style>
 </head>
 <body>
+    <fieldset id="mode-radio">
+        <legend>Select mode:</legend>
+        <input type="radio" name="mode" value="sketch" id="mode-sketch" checked>
+        <label for="sketch">Sketch</label>
+        <input type="radio" name="mode" value="random" id="mode-random">
+        <label for="random">Random</label>
+    </fieldset>
     <div>
-        <button id="prompt-button">Set Grid Size</button>
+        <button id="reset-button">Reset</button>
     </div>
     <div id="container">
 
